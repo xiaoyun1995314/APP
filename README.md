@@ -1,37 +1,41 @@
-## 訫云资源：Unlicense 许可证
-邮箱：450000318@qq.com
+# 訫云资源
 
-```
-🔴 <font color="red">遵循 [Unlicense 许可证](https://unlicense.org/#unlicensed-free-software)</font>
+**许可证：** [Unlicense](https://unlicense.org/#unlicensed-free-software)  
+**联系邮箱：** 450000318@qq.com
 
+本项目遵循 Unlicense 许可证。
 
-# 工作流
-```js
+## GitHub Actions 工作流
 
+以下是项目使用的 IPA 自动构建工作流示例：
+
+```yaml
 name: Build IPA
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: macos-15
     steps:
-     - uses: actions/checkout@v3
-     - name: Compile
-       run: make
-     
-     - name: Upload artifact
-       uses: actions/upload-artifact@v4
-       with:
-        name: APP
-        path: APP.ipa
+      - uses: actions/checkout@v3
+      - name: Compile
+        run: make
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: APP
+          path: APP.ipa
 ```
 
-# make文件
-```js
+## Makefile
+
+项目使用以下 Makefile 编译并打包 `APP.ipa`：
+
+```make
 BASEDIR = $(shell pwd)
 BUILD_DIR = $(BASEDIR)/build
 INSTALL_DIR = $(BUILD_DIR)/install
@@ -62,44 +66,31 @@ clean:
 	rm -rf ./APP.ipa
 
 .PHONY: all ipa clean force
-
 ```
 
-![Preview](./X/14.png)
-![Preview](./X/13.png)
+## 本地编译 APP.ipa
 
-# 本地编译 APP.ipa 方法
-## 终端: cd APP这文件夹
-## 终端: make
+1. 在终端进入包含项目文件的 `APP` 文件夹。
+2. 执行：
 
----
+```bash
+make
+```
 
+编译完成后，`APP.ipa` 会生成在项目根目录。
 
----
+## 应用预览
 
+| 预览 1 | 预览 2 | 预览 3 |
+| --- | --- | --- |
+| ![Preview 1](./X/1.PNG) | ![Preview 2](./X/2.PNG) | ![Preview 3](./X/3.PNG) |
+| ![Preview 4](./X/4.PNG) | ![Preview 5](./X/5.PNG) | ![Preview 6](./X/6.PNG) |
 
-<!-- 左右排列 -->
-<div style="display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px; padding: 10px 0;">
-    <img src="./X/1.PNG" alt="Preview" width="300" />
-    <img src="./X/2.PNG" alt="Preview" width="300" />
-    <img src="./X/3.PNG" alt="Preview" width="300" />
-    <img src="./X/4.PNG" alt="Preview" width="300" />
-    <img src="./X/5.PNG" alt="Preview" width="300" />
-    <img src="./X/6.PNG" alt="Preview" width="300" />
-</div>
+| 预览 7 | 预览 8 | 预览 9 |
+| --- | --- | --- |
+| ![Preview 7](./X/7.PNG) | ![Preview 8](./X/8.PNG) | ![Preview 9](./X/9.PNG) |
+| ![Preview 10](./X/10.PNG) | ![Preview 11](./X/11.PNG) | ![Preview 12](./X/12.PNG) |
 
-<hr style="border: 1px solid #ccc; margin: 20px 0;">
+![Preview 13](./X/13.png)
 
----
-
-<!-- 左右排列 -->
-<div style="display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px; padding: 10px 0;">
-    <img src="./X/7.PNG" alt="Preview" width="300" />
-    <img src="./X/8.PNG" alt="Preview" width="300" />
-    <img src="./X/9.PNG" alt="Preview" width="300" />
-    <img src="./X/10.PNG" alt="Preview" width="300" />
-    <img src="./X/11.PNG" alt="Preview" width="300" />
-    <img src="./X/12.PNG" alt="Preview" width="300" />
-</div>
-
-<hr style="border: 1px solid #ccc; margin: 20px 0;">
+![Preview 14](./X/14.png)
